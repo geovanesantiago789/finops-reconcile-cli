@@ -1,0 +1,22 @@
+# Ambientes virtuais e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Variáveis de ambiente locais (NUNCA versionar)
+.env
+.env.local
+
+# Relatórios temporários gerados localmente fora de sample_data
+reports_out/
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
