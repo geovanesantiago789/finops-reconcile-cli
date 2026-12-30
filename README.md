@@ -1,10 +1,14 @@
 # FinOps Reconcile CLI — Financial Reconciliation & Anomaly Audit Engine
 
+[![CI](https://github.com/geovanesantiago789/finops-reconcile-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/geovanesantiago789/finops-reconcile-cli/actions/workflows/ci.yml)
+[![Live Audit Report](https://img.shields.io/badge/Live%20Demo-Relat%C3%B3rio%20Executivo%20HTML-0EA5E9?logo=githubpages&logoColor=white)](https://geovanesantiago789.github.io/finops-reconcile-cli/)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Typer + Rich](https://img.shields.io/badge/CLI-Typer%20%2B%20Rich-009485)
 ![Financial Math](https://img.shields.io/badge/Precision-Decimal%20ROUND__HALF__EVEN-success)
 ![Security](https://img.shields.io/badge/Security-OWASP%20CSV%20%26%20XSS%20Safe-blue)
 ![Tests](https://img.shields.io/badge/Pytest-100%25%20Passing-2EA44F)
+
+> **Preview Interativo (Zero Instalação):** Inspecione um exemplo real do relatório executivo HTML gerado pela engine em **[geovanesantiago789.github.io/finops-reconcile-cli](https://geovanesantiago789.github.io/finops-reconcile-cli/)**
 
 ## 1. Problema de Negócio e Diferenciais Técnicos
 
@@ -61,7 +65,8 @@ flowchart TD
 
 ```powershell
 # 1. Acesse o diretório do projeto
-cd 02-finops-reconcile-cli
+git clone https://github.com/geovanesantiago789/finops-reconcile-cli.git
+cd finops-reconcile-cli
 
 # 2. Crie e ative o ambiente virtual
 python -m venv .venv
@@ -117,7 +122,7 @@ ruff check .
 ## 5. Estrutura do Projeto
 
 ```text
-02-finops-reconcile-cli/
+finops-reconcile-cli/
 ├── src/finops_reconcile/
 │   ├── cli.py          # Interface de linha de comando Typer + tabelas executivas Rich
 │   ├── config.py       # Carregamento validado de regras MDR, SLA e limiares via .env
