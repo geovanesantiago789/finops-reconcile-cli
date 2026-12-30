@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinOps Audit Report — Acme Commerce S.A.</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --border:#334155; }
+    body { font-family: system-ui, -apple-system, sans-serif; background:var(--bg);
+           color:var(--text); margin:0; padding:2rem; line-height:1.5; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    header { display:flex; justify-content:space-between; align-items:baseline;
+              border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1.5rem; }
+    h1 { margin:0; font-size:1.5rem; }
+    .meta { color:var(--muted); font-size:0.9rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+             gap:1rem; margin-bottom:2rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px;
+             padding:1.1rem; }
+    .card .label { color:var(--muted); font-size:0.8rem; text-transform:uppercase; }
+    .card .val { font-size:1.45rem; font-weight:700; margin-top:0.35rem; }
+    .danger { color:#f87171; }
+    .ok { color:#4ade80; }
+    table { width:100%; border-collapse:collapse; background:var(--card);
+             border-radius:10px; overflow:hidden; font-size:0.88rem; }
+    th, td { padding:0.75rem; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#0b1120; color:var(--muted); font-weight:600; }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    td.impact { font-weight:600; }
+    .badge { padding:0.2rem 0.55rem; border-radius:999px; font-weight:700; font-size:0.74rem; }
+    code { font-family: ui-monospace, monospace; font-size:0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Relatório Executivo de Conciliação Financeira — Acme Commerce S.A.</h1>
+        <div class="meta">Gerado em 2026-12-30 16:04:42 UTC | Moeda Base: BRL</div>
+      </div>
+      <div class="meta">Motor: FinOps Reconcile CLI v1.0</div>
+    </header>
+    <section class="grid">
+      <div class="card">
+        <div class="label">Taxa de Conciliação Limpa</div>
+        <div class="val ok">75.00%</div>
+        <div class="meta">12 de 16 vendas</div>
+      </div>
+      <div class="card">
+        <div class="label">Receita Bruta ERP vs Gateway</div>
+        <div class="val">BRL 14,455.90</div>
+        <div class="meta">Liquidado bruto: BRL 14,297.00</div>
+      </div>
+      <div class="card">
+        <div class="label">Receita em Risco / Vazamento</div>
+        <div class="val danger">BRL 728.00</div>
+        <div class="meta">3 alertas críticos</div>
+      </div>
+      <div class="card">
+        <div class="label">Excesso de Taxas MDR Cobradas</div>
+        <div class="val danger">BRL 17.10</div>
+        <div class="meta">Taxas totais: BRL 149.86</div>
+      </div>
+    </section>
+    <table>
+      <thead>
+        <tr>
+          <th>Severidade</th>
+          <th>Categoria</th>
+          <th>Referência</th>
+          <th>Pedido</th>
+          <th>Método</th>
+          <th>Esperado</th>
+          <th>Realizado</th>
+          <th>Impacto</th>
+          <th>Detalhamento de Auditoria</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class='badge' style='background:#FEE2E2;color:#991B1B'>CRITICAL</span></td><td><code>MISSING_IN_GATEWAY</code></td><td><code>TX-2026-0101</code></td><td>ORD-9101</td><td>PIX</td><td class='num'>BRL 489.90</td><td class='num'>BRL 0.00</td><td class='num impact'>BRL 489.90</td><td>Paid ERP order &#x27;ORD-9101&#x27; missing from gateway settlement.</td></tr>
+<tr><td><span class='badge' style='background:#FEE2E2;color:#991B1B'>CRITICAL</span></td><td><code>DUPLICATE_CHARGE</code></td><td><code>SET-9903</code></td><td>ORD-9003</td><td>CREDIT</td><td class='num'>BRL 0.00</td><td class='num'>BRL 171.00</td><td class='num impact'>BRL 171.00</td><td>Duplicate charge for order &#x27;ORD-9003&#x27; settled within 30m of &#x27;SET-0003&#x27;.</td></tr>
+<tr><td><span class='badge' style='background:#FEE2E2;color:#991B1B'>CRITICAL</span></td><td><code>AMOUNT_MISMATCH</code></td><td><code>TX-2026-0103</code></td><td>ORD-9103</td><td>DEBIT</td><td class='num'>BRL 350.00</td><td class='num'>BRL 300.00</td><td class='num impact'>BRL 50.00</td><td>Gross amount mismatch: ERP=350.00 vs Gateway=300.00.</td></tr>
+<tr><td><span class='badge' style='background:#FEF3C7;color:#92400E'>WARNING</span></td><td><code>ORPHAN_IN_GATEWAY</code></td><td><code>SET-0999</code></td><td>ORD-GHOST-77</td><td>PIX</td><td class='num'>BRL 0.00</td><td class='num'>BRL 210.00</td><td class='num impact'>BRL 210.00</td><td>Gateway settlement &#x27;SET-0999&#x27; (tx &#x27;TX-2026-ORPHAN&#x27;) has no matching order in internal ERP ledger.</td></tr>
+<tr><td><span class='badge' style='background:#FEF3C7;color:#92400E'>WARNING</span></td><td><code>FEE_DIVERGENCE</code></td><td><code>TX-2026-0102</code></td><td>ORD-9102</td><td>CREDIT</td><td class='num'>BRL 24.90</td><td class='num'>BRL 42.00</td><td class='num impact'>BRL 17.10</td><td>MDR fee overcharge: charged 42.00 (4.20%) vs contractual 24.90 (2.49%).</td></tr>
+<tr><td><span class='badge' style='background:#FEF3C7;color:#92400E'>WARNING</span></td><td><code>SLA_BREACH</code></td><td><code>TX-2026-0104</code></td><td>ORD-9104</td><td>PIX</td><td class='num'>BRL 1.00</td><td class='num'>BRL 4.00</td><td class='num impact'>BRL 0.00</td><td>Settlement SLA breached: D+4 exceeded contractual D+1 limit.</td></tr>
+<tr><td><span class='badge' style='background:#DBEAFE;color:#1E40AF'>INFO</span></td><td><code>STATISTICAL_OUTLIER</code></td><td><code>TX-2026-0102</code></td><td>ORD-9102</td><td>CREDIT</td><td class='num'>BRL 264.50</td><td class='num'>BRL 1,000.00</td><td class='num impact'>BRL 0.00</td><td>High-value outlier (Robust MAD Z-Score=7.30 &gt;= 3.5; dataset median=264.50).</td></tr>
+<tr><td><span class='badge' style='background:#DBEAFE;color:#1E40AF'>INFO</span></td><td><code>STATISTICAL_OUTLIER</code></td><td><code>TX-2026-0104</code></td><td>ORD-9104</td><td>PIX</td><td class='num'>BRL 264.50</td><td class='num'>BRL 9,850.00</td><td class='num impact'>BRL 0.00</td><td>High-value outlier (Robust MAD Z-Score=95.08 &gt;= 3.5; dataset median=264.50).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

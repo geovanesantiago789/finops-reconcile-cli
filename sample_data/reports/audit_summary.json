@@ -1,0 +1,110 @@
+{
+  "organization_name": "Acme Commerce S.A.",
+  "currency": "BRL",
+  "generated_at": "2026-12-30T16:04:42.017142+00:00",
+  "total_ledger_records": 16,
+  "total_gateway_records": 17,
+  "matched_clean_count": 12,
+  "discrepancy_count": 6,
+  "critical_count": 3,
+  "warning_count": 3,
+  "info_count": 2,
+  "total_ledger_gross": "14455.90",
+  "total_gateway_gross": "14297.00",
+  "total_gateway_fees": "149.86",
+  "total_expected_fees": "128.50",
+  "total_gateway_net": "14147.14",
+  "excess_fees_charged": "17.10",
+  "revenue_at_risk": "728.00",
+  "match_rate_pct": "75.00",
+  "findings": [
+    {
+      "reference_id": "TX-2026-0101",
+      "order_ref": "ORD-9101",
+      "payment_method": "PIX",
+      "kind": "MISSING_IN_GATEWAY",
+      "severity": "CRITICAL",
+      "expected_amount": "489.90",
+      "actual_amount": "0.00",
+      "financial_impact": "489.90",
+      "detail": "Paid ERP order 'ORD-9101' missing from gateway settlement."
+    },
+    {
+      "reference_id": "SET-9903",
+      "order_ref": "ORD-9003",
+      "payment_method": "CREDIT",
+      "kind": "DUPLICATE_CHARGE",
+      "severity": "CRITICAL",
+      "expected_amount": "0.00",
+      "actual_amount": "171.00",
+      "financial_impact": "171.00",
+      "detail": "Duplicate charge for order 'ORD-9003' settled within 30m of 'SET-0003'."
+    },
+    {
+      "reference_id": "TX-2026-0103",
+      "order_ref": "ORD-9103",
+      "payment_method": "DEBIT",
+      "kind": "AMOUNT_MISMATCH",
+      "severity": "CRITICAL",
+      "expected_amount": "350.00",
+      "actual_amount": "300.00",
+      "financial_impact": "50.00",
+      "detail": "Gross amount mismatch: ERP=350.00 vs Gateway=300.00."
+    },
+    {
+      "reference_id": "SET-0999",
+      "order_ref": "ORD-GHOST-77",
+      "payment_method": "PIX",
+      "kind": "ORPHAN_IN_GATEWAY",
+      "severity": "WARNING",
+      "expected_amount": "0.00",
+      "actual_amount": "210.00",
+      "financial_impact": "210.00",
+      "detail": "Gateway settlement 'SET-0999' (tx 'TX-2026-ORPHAN') has no matching order in internal ERP ledger."
+    },
+    {
+      "reference_id": "TX-2026-0102",
+      "order_ref": "ORD-9102",
+      "payment_method": "CREDIT",
+      "kind": "FEE_DIVERGENCE",
+      "severity": "WARNING",
+      "expected_amount": "24.90",
+      "actual_amount": "42.00",
+      "financial_impact": "17.10",
+      "detail": "MDR fee overcharge: charged 42.00 (4.20%) vs contractual 24.90 (2.49%)."
+    },
+    {
+      "reference_id": "TX-2026-0104",
+      "order_ref": "ORD-9104",
+      "payment_method": "PIX",
+      "kind": "SLA_BREACH",
+      "severity": "WARNING",
+      "expected_amount": "1.00",
+      "actual_amount": "4.00",
+      "financial_impact": "0.00",
+      "detail": "Settlement SLA breached: D+4 exceeded contractual D+1 limit."
+    },
+    {
+      "reference_id": "TX-2026-0102",
+      "order_ref": "ORD-9102",
+      "payment_method": "CREDIT",
+      "kind": "STATISTICAL_OUTLIER",
+      "severity": "INFO",
+      "expected_amount": "264.50",
+      "actual_amount": "1000.00",
+      "financial_impact": "0.00",
+      "detail": "High-value outlier (Robust MAD Z-Score=7.30 >= 3.5; dataset median=264.50)."
+    },
+    {
+      "reference_id": "TX-2026-0104",
+      "order_ref": "ORD-9104",
+      "payment_method": "PIX",
+      "kind": "STATISTICAL_OUTLIER",
+      "severity": "INFO",
+      "expected_amount": "264.50",
+      "actual_amount": "9850.00",
+      "financial_impact": "0.00",
+      "detail": "High-value outlier (Robust MAD Z-Score=95.08 >= 3.5; dataset median=264.50)."
+    }
+  ]
+}
